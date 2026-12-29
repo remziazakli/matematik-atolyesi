@@ -1,5 +1,5 @@
 const prefix = 'ma8-static-';
-const cacheId = prefix + 'v1';
+const cacheId = prefix + 'v2';
 const files = ['./index.html','./hero.svg','./dersler.js','./sorular.js','./modeller.js','./app.js','./style.css','./fonts.css','./XRXV3I6Li01BKofIO-aBXso.woff2','./XRXV3I6Li01BKofINeaB.woff2', './icon.svg', './app.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const url = name => new URL(name, self.registration.scope).href;
 const assets = new Set(files.map(url));
@@ -33,5 +33,6 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+
 
 

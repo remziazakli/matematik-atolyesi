@@ -34,7 +34,7 @@ function task(id,n,story=false){
  case 6:{
  let s=[3,4,6,7,8,9,12,15][n],v=dec(sq(s)/100);
  return make('√('+v+') kaçtır?',dec(s/10),[[dec(s/100),'Paydanın da karekökünü almalısın. √100 = 10.'],[s,'Sayıyı kesir olarak yazarsan virgülün yerini de bulursun.'],[v,'Bu, kökün içindeki sayı. Seçtiğin sayının karesini alarak kontrol et.']],'Ondalık sayıyı paydası 100 olan bir kesir olarak yaz.',[v+' = '+sq(s)+'/100','√'+sq(s)+' = '+s+' ve √100 = 10.',s+'/10 = '+dec(s/10)])}
- case 7:return make('Aşağıdaki sayılardan hangisi irrasyoneldir?','√'+(sq(a)+1),[['√'+sq(m),'Kökün içi tam karedir. Sonuç tam sayı olur.'],[a+'/'+m,'İki tam sayının oranı rasyoneldir.'],[dec(a/10),'Sonlu ondalık gösterim kesre çevrilebilir.']],'Kök içindeki sayılardan hangisi tam kare değil?',[sq(a)+' < '+(sq(a)+1)+' < '+sq(a+1)+' olduğundan '+(sq(a)+1)+' tam kare değildir.','√'+(sq(a)+1)+' irrasyoneldir. Diğer üçü birer kesir olarak yazılabilir.']);
+ case 7:return make('Aşağıdaki sayılardan hangisi irrasyoneldir?','√'+(sq(a)+1),[['√'+sq(m),'Kökün içi tam karedir. Sonuç tam sayı olur.'],[a+'/'+(m===10?11:m),'İki tam sayının oranı rasyoneldir.'],[dec(a/10),'Sonlu ondalık gösterim kesre çevrilebilir.']],'Kök içindeki sayılardan hangisi tam kare değil?',[sq(a)+' < '+(sq(a)+1)+' < '+sq(a+1)+' olduğundan '+(sq(a)+1)+' tam kare değildir.','√'+(sq(a)+1)+' irrasyoneldir. Diğer üçü birer kesir olarak yazılabilir.']);
  case 8:{
  if(n%2)return make(poly(0,-a,k)+' ifadesinde x’in katsayısı kaçtır?','−'+a,[[a,'İşaret katsayıya dahildir.'],[k,'Bu sabit terimdir. x ile çarpılan sayıyı bul.'],['x','x değişkendir. Katsayı bir sayıdır.']],'x’in önündeki sayıyı işaretiyle birlikte oku.',[poly(0,-a,0)+' = (−'+a+') · x','Dolayısıyla katsayı −'+a+' olur.']);
  return make('x = '+b+' olduğuna göre '+poly(0,a,1)+' kaçtır?',a*b+1,[[a*b-1,'Sabit terim pozitif, çıkarma yerine toplama yap.'],[a*(b+1),'Önce çarpmalısın. İfadede parantez yok.'],[a*b,'Sabit terimi eklemeyi unutma.']],'x’in yerine '+b+' yaz ve işlem önceliğini hatırla.',[a+' × '+b+' = '+a*b,a*b+' + 1 = '+(a*b+1)])}
@@ -76,4 +76,5 @@ function application(id,n,make){
  case 15:return make('Kare bir halının alanı ('+poly(1,2*a,a*a)+') m². x > 0 olduğuna göre halının çevresi kaç metredir?',poly(0,4,4*a),[[poly(0,1,a),'Bir kenarı buldun. Çevre için dörtle çarp.'],[poly(0,4,8*a),'Orta terimdeki katsayı küçük karenin kenarının iki katıdır.'],[poly(0,4,a),'Dört sayısı hem x ile hem sabit terimle çarpılır.']],'Alan bir tam kare özdeşliği. Son terimi hangi sayının karesi olarak yazabilirsin?', [a*a+' = '+a+'² ve '+2*a+'x = 2 · '+a+' · x.','Alan (x + '+a+')² olduğundan bir kenar x + '+a+' m.','Çevre 4(x + '+a+') = '+poly(0,4,4*a)+' m.'],square('? m'))
  }
 }
+
 
